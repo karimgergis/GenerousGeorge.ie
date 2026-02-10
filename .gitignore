@@ -1,0 +1,13 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+*.log
+
+# VS Code SFTP credentials — NEVER commit this
+.vscode/sftp.json
+
+# Windows artifacts
+nul
+
+# Claude Code local settings
+.claude/

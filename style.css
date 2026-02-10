@@ -1,0 +1,746 @@
+/* ============================================
+   Generous George — style.css
+   Mobile-First Responsive Stylesheet
+   ============================================ */
+
+/* --- Variables & Reset --- */
+:root {
+    /* Palette */
+    --primary: #FF6F61;       /* Vibrant Coral */
+    --secondary: #FFD166;     /* Sunshine Yellow */
+    --accent: #4D96FF;        /* Bright Blue */
+    --bg-body: #F9FAFB;       /* Soft White/Grey */
+    --bg-white: #FFFFFF;
+
+    /* Book cover palette */
+    --cover-1: #FF6F61;
+    --cover-1-end: #FF8E85;
+    --cover-2: #4D96FF;
+    --cover-2-end: #7EB6FF;
+    --cover-3: #06D6A0;
+    --cover-3-end: #51E8C2;
+    --cover-4: #A855F7;
+    --cover-4-end: #C084FC;
+
+    /* Typography */
+    --text-dark: #2D3748;
+    --text-light: #FFFFFF;
+    --font-heading: 'Nunito', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    /* Spacing & UI */
+    --radius-pill: 50px;
+    --radius-card: 16px;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    font-size: 1rem;       /* 16px base — legible on mobile */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================
+   Buttons — 44px minimum touch target
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: var(--secondary);
+    color: var(--text-dark);
+}
+
+.btn-secondary {
+    background-color: var(--text-dark);
+    color: var(--secondary);
+}
+
+/* ============================================
+   Navbar — with hamburger toggle for mobile
+   ============================================ */
+.navbar {
+    background-color: var(--bg-white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+/* --- Hamburger toggle (CSS-only) --- */
+.nav-toggle {
+    display: none;               /* hide the checkbox always */
+}
+
+.nav-toggle-label {
+    display: none;               /* hidden on desktop */
+    cursor: pointer;
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background: var(--text-dark);
+    height: 3px;
+    width: 24px;
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    content: '';
+    position: absolute;
+}
+
+.nav-toggle-label span::before {
+    top: -7px;
+}
+
+.nav-toggle-label span::after {
+    top: 7px;
+}
+
+/* Animate to X when open */
+.nav-toggle:checked + .nav-toggle-label span {
+    background: transparent;
+}
+
+.nav-toggle:checked + .nav-toggle-label span::before {
+    top: 0;
+    transform: rotate(45deg);
+    background: var(--primary);
+}
+
+.nav-toggle:checked + .nav-toggle-label span::after {
+    top: 0;
+    transform: rotate(-45deg);
+    background: var(--primary);
+}
+
+/* --- Nav links --- */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-cta {
+    background-color: var(--primary);
+    color: var(--text-light) !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: var(--radius-pill);
+}
+
+.nav-cta:hover {
+    color: var(--text-light) !important;
+    opacity: 0.9;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #FF8E85 100%);
+    color: var(--text-light);
+    text-align: center;
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.subhead {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+/* ============================================
+   Book Grid — mobile-first: 1 column
+   ============================================ */
+.books-section {
+    padding: 3rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.book-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ============================================
+   Book Covers — CSS-only colorful designs
+   Each :nth-child gets a unique gradient + pattern
+   ============================================ */
+.book-cover {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 3rem;
+}
+
+/* Decorative spine edge */
+.book-cover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle pattern overlay */
+.book-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image:
+        radial-gradient(circle at 20% 30%, #fff 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, #fff 1.5px, transparent 1.5px),
+        radial-gradient(circle at 50% 80%, #fff 1px, transparent 1px);
+    background-size: 60px 60px, 80px 80px, 40px 40px;
+}
+
+/* Icon sits above pseudo-elements */
+.book-cover i {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* Book 1 — Coral/Orange (Mick O'Hare) */
+.book-card:nth-child(1) .book-cover {
+    background: linear-gradient(160deg, var(--cover-1) 0%, var(--cover-1-end) 60%, #FFB4A2 100%);
+}
+
+/* Book 2 — Blue/Sky (Seamus in Space) */
+.book-card:nth-child(2) .book-cover {
+    background: linear-gradient(160deg, var(--cover-2) 0%, var(--cover-2-end) 60%, #B8D4FF 100%);
+}
+
+/* Book 3 — Green/Emerald (Fiona's Fairy Fort) */
+.book-card:nth-child(3) .book-cover {
+    background: linear-gradient(160deg, var(--cover-3) 0%, var(--cover-3-end) 60%, #A8F0DA 100%);
+}
+
+/* Book 4 — Purple/Violet (Finn and the Salmon) */
+.book-card:nth-child(4) .book-cover {
+    background: linear-gradient(160deg, var(--cover-4) 0%, var(--cover-4-end) 60%, #DDD6FE 100%);
+}
+
+/* Book details */
+.book-details {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.book-details h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.book-subtitle {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 0.75rem;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.2rem;
+}
+
+.book-details .btn {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+}
+
+/* ============================================
+   Features Grid (books.html)
+   ============================================ */
+.features {
+    padding: 5rem 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--bg-white);
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-card);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+/* ============================================
+   Activity Corner
+   ============================================ */
+.activity-corner {
+    background-color: #FFF9E6;
+    padding: 3rem 0;
+}
+
+.activity-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.activity-text h2 {
+    margin-bottom: 0.75rem;
+}
+
+.activity-text p {
+    margin-bottom: 1.5rem;
+}
+
+.download-card {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--radius-card);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 2px dashed var(--secondary);
+}
+
+.download-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.download-card p {
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   Newsletter / Contact Section
+   ============================================ */
+.newsletter {
+    background-color: var(--accent);
+    color: var(--text-light);
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.newsletter h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.newsletter p {
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.newsletter-form input {
+    padding: 0.85rem 1.5rem;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: none;
+    width: 100%;
+    max-width: 360px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+/* ============================================
+   Trust Badges / Parents Section
+   ============================================ */
+.trust-badges {
+    padding: 3rem 0;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.trust-item {
+    padding: 1rem;
+}
+
+.trust-item i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.trust-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   Page Header (Books Page)
+   ============================================ */
+.page-header {
+    background-color: #FFF5F5;
+    padding: 3rem 0 1.5rem;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+    background-color: var(--bg-white);
+    padding: 2rem 0;
+    border-top: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.social-links a {
+    color: var(--text-dark);
+    margin: 0 0.5rem;
+    font-size: 1.2rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+}
+
+/* ============================================
+   Utilities
+   ============================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ============================================
+   RESPONSIVE — Mobile nav (<768px)
+   ============================================ */
+@media (max-width: 767px) {
+    .nav-toggle-label {
+        display: flex;
+        order: 1;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        order: 2;
+        gap: 0;
+        padding-top: 1rem;
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        padding: 0.75rem 1rem;
+        min-height: 48px;
+        border-bottom: 1px solid #f0f0f0;
+        justify-content: center;
+    }
+
+    .nav-cta {
+        margin-top: 0.5rem;
+        border-radius: var(--radius-pill);
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — Tablet (>=768px)
+   ============================================ */
+@media (min-width: 768px) {
+    .hero {
+        padding: 5rem 0;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .section-title {
+        font-size: 2.3rem;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Book grid: 2 columns on tablet */
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .books-section {
+        padding: 4rem 0;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .activity-corner {
+        padding: 4rem 0;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .trust-badges {
+        padding: 4rem 0;
+    }
+
+    .newsletter {
+        padding: 4rem 0;
+    }
+
+    .newsletter h2 {
+        font-size: 2rem;
+    }
+
+    .newsletter-form {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .newsletter-form input {
+        width: 300px;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .page-header {
+        padding: 4rem 0 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — Desktop (>=1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+    .hero {
+        padding: 6rem 0;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .subhead {
+        font-size: 1.25rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Book grid: 4 columns on desktop */
+    .book-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .activity-layout {
+        gap: 4rem;
+    }
+
+    .activity-corner {
+        padding: 5rem 0;
+    }
+}

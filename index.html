@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generous George - A magical children's book store and activity hub. Explore curated books, free activities, and join our community of giving.">
+    <title>Generous George | Children's Book Store & Activity Hub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css?v=2026-02-10">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Generous George</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="books.html">Books</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="#parents">Parents</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>Irish Stories, Young Hearts</h1>
+            <p class="subhead">Magical books and free activities rooted in Irish wonder for curious kids.</p>
+            <a href="books.html" class="btn btn-primary">Explore the Library</a>
+        </div>
+    </header>
+
+    <section class="books-section">
+        <div class="container">
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="book-grid">
+                <div class="book-card">
+                    <div class="book-cover"><i class="fas fa-carrot fa-3x"></i></div>
+                    <div class="book-details">
+                        <h3>Mick O'Hare</h3>
+                        <p class="book-subtitle">The Hungriest Hare in Ireland</p>
+                        <p class="price">€12.99</p>
+                        <button class="btn btn-primary">Add to Basket</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><i class="fas fa-rocket fa-3x"></i></div>
+                    <div class="book-details">
+                        <h3>Seamus in Space</h3>
+                        <p class="book-subtitle">A Galactic Journey from Galway</p>
+                        <p class="price">€14.50</p>
+                        <button class="btn btn-primary">Add to Basket</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><i class="fas fa-leaf fa-3x"></i></div>
+                    <div class="book-details">
+                        <h3>Fiona's Fairy Fort</h3>
+                        <p class="book-subtitle">Magic at the Bottom of the Garden</p>
+                        <p class="price">€11.00</p>
+                        <button class="btn btn-primary">Add to Basket</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><i class="fas fa-fish fa-3x"></i></div>
+                    <div class="book-details">
+                        <h3>Finn and the Salmon</h3>
+                        <p class="book-subtitle">Wisdom of the Waters</p>
+                        <p class="price">€13.99</p>
+                        <button class="btn btn-primary">Add to Basket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Corner Section -->
+    <section class="activity-corner">
+        <div class="container activity-layout">
+            <div class="activity-text">
+                <h2>Free Fun for Little Ones</h2>
+                <p>Keep the adventure going! Download our free mazes, coloring sheets, and word puzzles designed to spark creativity.</p>
+                <a href="activities.html" class="btn btn-secondary">View All Activities</a>
+            </div>
+            <div class="download-card">
+                <h3>Download of the Week</h3>
+                <p>Space Explorer Coloring Sheet</p>
+                <button class="btn btn-primary"><i class="fas fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <h2>Join the Adventure</h2>
+            <p>Sign up for updates and receive free activity sheets!</p>
+            <form class="newsletter-form">
+                <label for="email-signup" class="sr-only">Parent's Email Address</label>
+                <input type="email" id="email-signup" placeholder="Parent's Email Address" required>
+                <button type="submit" class="btn btn-secondary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Trust & Promises Section -->
+    <section class="trust-badges" id="parents">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>Charity First</h3>
+                    <p>10% of profits go to children's charities.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Sustainably sourced paper and packaging.</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-star"></i>
+                    <h3>Curated Quality</h3>
+                    <p>Hand-picked for age-appropriate learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Generous George. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
