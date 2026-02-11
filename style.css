@@ -77,6 +77,7 @@ h1, h2, h3, .logo {
     border: none;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
 }
 
 .btn:hover {
@@ -571,6 +572,423 @@ h1, h2, h3, .logo {
 }
 
 /* ============================================
+   "Coming Soon" Button State
+   ============================================ */
+.btn-coming-soon {
+    background-color: #E2E8F0;
+    color: #A0AEC0;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.btn-coming-soon:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ============================================
+   Buy Now Button
+   ============================================ */
+.btn-buy {
+    background: linear-gradient(135deg, #06D6A0 0%, #05B889 100%);
+    color: var(--text-light);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(6, 214, 160, 0.4);
+    padding: 1rem 2rem;
+}
+
+.btn-buy:hover {
+    background: linear-gradient(135deg, #05B889 0%, #049E75 100%);
+    color: var(--text-light);
+    box-shadow: 0 6px 20px rgba(6, 214, 160, 0.5);
+}
+
+/* Trust badges under buy button */
+.product-trust {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.product-trust p {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0;
+}
+
+.product-trust i {
+    width: 18px;
+    text-align: center;
+    margin-right: 0.4rem;
+    color: #06D6A0;
+}
+
+/* ============================================
+   Social "Coming Soon" Placeholder
+   ============================================ */
+.social-coming-soon {
+    font-size: 0.85rem;
+    color: #A0AEC0;
+    font-style: italic;
+}
+
+/* ============================================
+   Contact Page
+   ============================================ */
+.contact-section {
+    padding: 3rem 0;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.contact-info-item i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-top: 0.2rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+.contact-info-item h3 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.contact-info-item a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info-item a:hover {
+    text-decoration: underline;
+}
+
+.contact-info-item p {
+    color: #718096;
+    font-size: 0.95rem;
+}
+
+.contact-form-card {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.contact-form-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.8rem 1rem;
+    min-height: 44px;
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-full-width {
+    width: 100%;
+    text-align: center;
+}
+
+/* ============================================
+   Breadcrumb
+   ============================================ */
+.breadcrumb {
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+.breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    margin: 0 0.4rem;
+}
+
+.breadcrumb .current {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* ============================================
+   Product Detail Page
+   ============================================ */
+.product-section {
+    padding: 2rem 0 3rem;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.product-cover {
+    text-align: center;
+}
+
+.product-cover img {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.product-info h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-subtitle {
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 0.5rem;
+}
+
+.product-author {
+    font-size: 1rem;
+    color: #718096;
+    margin-bottom: 1.5rem;
+}
+
+.product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-body);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.meta-item i {
+    color: var(--primary);
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: var(--font-heading);
+    margin-bottom: 1rem;
+}
+
+.product-synopsis {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #4A5568;
+    margin-bottom: 2rem;
+}
+
+.product-actions {
+    margin-bottom: 1rem;
+}
+
+.product-note {
+    font-size: 0.85rem;
+    color: #A0AEC0;
+    font-style: italic;
+}
+
+.product-note i {
+    margin-right: 0.3rem;
+}
+
+/* ============================================
+   Preview Section (Sneak Peek)
+   ============================================ */
+.preview-section {
+    padding: 3rem 0;
+    background-color: #FFF9E6;
+}
+
+.preview-intro {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+}
+
+.preview-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+}
+
+.preview-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.preview-text {
+    padding: 1.5rem;
+}
+
+.page-label {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--text-light);
+    padding: 0.2rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.verse {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+/* Preview Teaser / Lock */
+.preview-teaser {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    border: 2px dashed var(--secondary);
+}
+
+.preview-teaser i.fa-lock {
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.preview-teaser h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.preview-teaser p {
+    color: #718096;
+    margin-bottom: 1.5rem;
+}
+
+/* Back link section */
+.back-link-section {
+    padding: 2rem 0 3rem;
+}
+
+/* Book cover with real image (replaces gradient) */
+.book-cover-image {
+    background: none;
+    padding: 0;
+    height: auto;
+}
+
+.book-cover-image img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+/* Clickable book card link wrapper */
+.book-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.book-card-link:hover {
+    color: inherit;
+}
+
+/* ============================================
    Utilities
    ============================================ */
 .sr-only {
@@ -691,6 +1109,30 @@ h1, h2, h3, .logo {
         width: 300px;
     }
 
+    .contact-layout {
+        grid-template-columns: 1fr 1.5fr;
+        gap: 3rem;
+    }
+
+    /* Product page: side-by-side on tablet */
+    .product-layout {
+        grid-template-columns: 300px 1fr;
+        gap: 3rem;
+    }
+
+    .product-cover img {
+        max-width: 300px;
+    }
+
+    .product-info h1 {
+        font-size: 2.2rem;
+    }
+
+    /* Preview pages: image + text side by side */
+    .preview-page {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .footer-content {
         flex-direction: row;
         justify-content: space-between;
@@ -742,5 +1184,24 @@ h1, h2, h3, .logo {
 
     .activity-corner {
         padding: 5rem 0;
+    }
+
+    /* Product page: larger cover on desktop */
+    .product-layout {
+        grid-template-columns: 350px 1fr;
+        gap: 4rem;
+    }
+
+    .product-cover img {
+        max-width: 350px;
+    }
+
+    .product-info h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Preview pages: wider image ratio */
+    .preview-page {
+        grid-template-columns: 1.2fr 1fr;
     }
 }

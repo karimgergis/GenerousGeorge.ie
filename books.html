@@ -28,9 +28,9 @@
             </label>
             <ul class="nav-links">
                 <li><a href="books.html" style="color: var(--primary);">Books</a></li>
-                <li><a href="index.html#activities">Activities</a></li>
+                <li><a href="activities.html">Activities</a></li>
                 <li><a href="index.html#parents">Parents</a></li>
-                <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -49,15 +49,17 @@
             <div class="book-grid">
                 <!-- Book 1 -->
                 <div class="book-card">
-                    <div class="book-cover">
-                        <i class="fas fa-carrot fa-3x"></i>
-                    </div>
-                    <div class="book-details">
-                        <h3>Mick O'Hare</h3>
-                        <p class="book-subtitle">The Hungriest Hare in Ireland</p>
-                        <p class="price">€12.99</p>
-                        <button class="btn btn-primary">Add to Basket</button>
-                    </div>
+                    <a href="mick-ohare.html" class="book-card-link">
+                        <div class="book-cover book-cover-image">
+                            <img src="images/mick-ohare/cover.jpg" alt="Mick O'Hare book cover" loading="lazy">
+                        </div>
+                        <div class="book-details">
+                            <h3>Mick O'Hare</h3>
+                            <p class="book-subtitle">The Hungriest Hare in Ireland</p>
+                            <p class="price">€9.99</p>
+                            <span class="btn btn-buy">Buy Now — €9.99</span>
+                        </div>
+                    </a>
                 </div>
                 <!-- Book 2 -->
                 <div class="book-card">
@@ -68,7 +70,7 @@
                         <h3>Seamus in Space</h3>
                         <p class="book-subtitle">A Galactic Journey from Galway</p>
                         <p class="price">€14.50</p>
-                        <button class="btn btn-primary">Add to Basket</button>
+                        <button class="btn btn-coming-soon" disabled>Coming Soon</button>
                     </div>
                 </div>
                 <!-- Book 3 -->
@@ -80,7 +82,7 @@
                         <h3>Fiona's Fairy Fort</h3>
                         <p class="book-subtitle">Magic at the Bottom of the Garden</p>
                         <p class="price">€11.00</p>
-                        <button class="btn btn-primary">Add to Basket</button>
+                        <button class="btn btn-coming-soon" disabled>Coming Soon</button>
                     </div>
                 </div>
                 <!-- Book 4 -->
@@ -92,7 +94,7 @@
                         <h3>Finn and the Salmon</h3>
                         <p class="book-subtitle">Wisdom of the Waters</p>
                         <p class="price">€13.99</p>
-                        <button class="btn btn-primary">Add to Basket</button>
+                        <button class="btn btn-coming-soon" disabled>Coming Soon</button>
                     </div>
                 </div>
             </div>
@@ -103,11 +105,7 @@
     <footer class="footer">
         <div class="container footer-content">
             <p>&copy; 2026 Generous George. All rights reserved.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-            </div>
+            <p class="social-coming-soon">Social media coming soon!</p>
         </div>
     </footer>
 
