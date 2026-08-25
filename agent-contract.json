@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContractAdheringAgent",
+  "description": "Configuration contract for a production-ready AI agent.",
+  "type": "object",
+  "required": ["id", "role", "system_prompt", "guardrails", "observability"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^agent-[a-z0-9-]+$",
+      "description": "Unique identifier for the agent instance."
+    },
+    "role": {
+      "type": "string",
+      "enum": ["ROUTER", "MANAGER", "SPECIALIST"],
+      "description": "The architectural role determining latency and complexity budgets."
+    },
+    "system_prompt": {
+      "type": "string",
+      "description": "Immutable core instructions defining persona and constraints."
+    },
+    "guardrails": {
+      "type": "object",
+      "required": ["input_validation", "pii_redaction"],
+      "properties": {
+        "input_validation": {
+          "type": "boolean",
+          "description": "If true, inputs are validated against a Zod schema before processing."
+        },
+        "pii_redaction": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ensure no PII is logged or sent to third-party LLMs."
+        },
+        "max_steps": {
+          "type": "integer",
+          "default": 5,
+          "description": "Circuit breaker to prevent infinite reasoning loops."
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of allowed tool IDs (Poka-yoke registry references)."
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "properties": {
+        "log_level": { "type": "string", "enum": ["INFO", "DEBUG", "TRACE"] },
+        "eval_metrics": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["coherence", "relevance", "safety"] }
+        }
+      }
+    }
+  }
+}

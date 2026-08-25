@@ -3,7 +3,7 @@
 Thumbs.db
 *.log
 
-# VS Code SFTP credentials — NEVER commit this
+# VS Code SFTP credentials â€” NEVER commit this
 .vscode/sftp.json
 
 # Windows artifacts
@@ -11,3 +11,8 @@ nul
 
 # Claude Code local settings
 .claude/
+
+# Local tooling and caches - not part of the project
+__pycache__/
+*.py[cod]
+.pytest_cache/

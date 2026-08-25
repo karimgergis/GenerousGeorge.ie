@@ -77,7 +77,7 @@
                 <!-- Contact Form (mailto) -->
                 <div class="contact-form-card">
                     <h2>Send a Message</h2>
-                    <form class="contact-form" action="mailto:hello@generousgeorge.ie" method="POST" enctype="text/plain">
+                    <form class="contact-form" id="email-form">
                         <div class="form-group">
                             <label for="contact-name">Your Name</label>
                             <input type="text" id="contact-name" name="Name" placeholder="Your name" required>
@@ -99,7 +99,7 @@
                             <label for="contact-message">Message</label>
                             <textarea id="contact-message" name="Message" rows="5" placeholder="How can we help?" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full-width">
+                        <button type="button" id="send-btn" class="btn btn-primary btn-full-width">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
                     </form>
@@ -117,5 +117,28 @@
         </div>
     </footer>
 
+    <script>
+        // Securely handle the mailto action to avoid browser warnings
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const form = document.getElementById('email-form');
+            
+            // Manually check if the form is filled out correctly
+            if (form.checkValidity()) {
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const subject = document.getElementById('contact-subject').value;
+                const message = document.getElementById('contact-message').value;
+                
+                // Construct the email body
+                const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+                
+                // Open the default mail client safely
+                window.location.href = `mailto:hello@generousgeorge.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            } else {
+                // Show validation errors (like "Please fill out this field")
+                form.reportValidity();
+            }
+        });
+    </script>
 </body>
 </html>

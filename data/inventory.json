@@ -1,0 +1,42 @@
+[
+  {
+    "id": "book-mick-ohare",
+    "title": "Mick O'Hare",
+    "subtitle": "The Hungriest Hare in Ireland",
+    "price": 9.99,
+    "age_range": "3-6",
+    "topics": ["animals", "ireland", "nature", "rhyme"],
+    "stock_status": "IN_STOCK",
+    "stripe_link": "https://buy.stripe.com/00wbJ2bWj7FJ2beeA1asg00"
+  },
+  {
+    "id": "book-seamus-space",
+    "title": "Seamus in Space",
+    "subtitle": "A Galactic Journey from Galway",
+    "price": 14.50,
+    "age_range": "3-6",
+    "topics": ["space", "rockets", "imagination"],
+    "stock_status": "COMING_SOON",
+    "stripe_link": null
+  },
+  {
+    "id": "book-fiona-fort",
+    "title": "Fiona's Fairy Fort",
+    "subtitle": "Magic at the Bottom of the Garden",
+    "price": 11.00,
+    "age_range": "6-9",
+    "topics": ["fairies", "magic", "nature"],
+    "stock_status": "COMING_SOON",
+    "stripe_link": null
+  },
+  {
+    "id": "book-finn-salmon",
+    "title": "Finn and the Salmon",
+    "subtitle": "Wisdom of the Waters",
+    "price": 13.99,
+    "age_range": "9-12",
+    "topics": ["mythology", "ireland", "adventure"],
+    "stock_status": "COMING_SOON",
+    "stripe_link": null
+  }
+]
